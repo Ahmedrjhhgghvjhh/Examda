@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة ملخصات تحليلات الأعمال (الفصول 1–5)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+    :root {
+      --navy: #0f2942;
+      --navy-light: #1a4168;
+      --accent: #0f766e;
+      --bg: #f4f7fb;
+    }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: #1e293b;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f2942 0%, #1a4168 60%, #0f766e 100%);
+    }
+    .summary-content h3 {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .summary-content p {
+      line-height: 1.85;
+      margin-bottom: 0.65rem;
+      color: #334155;
+      font-size: 0.97rem;
+    }
+    .summary-content ul {
+      list-style-type: disc;
+      padding-right: 1.35rem;
+      margin-bottom: 0.75rem;
+      color: #334155;
+    }
+    .summary-content li {
+      margin-bottom: 0.35rem;
+      line-height: 1.75;
+    }
+    .thought-line {
+      background: #f0fdfa;
+      border-right: 3px solid #0f766e;
+      padding: 0.5rem 0.8rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      color: #115e59;
+      margin-top: 0.4rem;
+    }
+    @media print {
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 1rem !important;
+      }
+      .summary-content h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="hero-gradient text-white shadow-md no-print">
+    <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+      <div>
+        <span class="inline-block bg-white/15 text-teal-100 text-xs font-semibold px-3 py-1 rounded-full mb-2">
+          تحليلات الأعمال والتنقيب في البيانات — د. عاصم خلف
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          بوابة تلخيص الفصول من الأول إلى الخامس
+        </h1>
+        <p class="text-slate-200 text-sm sm:text-base mt-1">
+          ملخص مخصص لمرة واحدة فقط لكل رقم كارنيه، مستند بالكامل لنص الكتاب المقرر.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- Toast Container -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden no-print">
+      <div id="toastMsg" class="bg-slate-900 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-xl"></div>
+    </div>
+
+    <!-- Input Card -->
+    <section id="formCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 no-print">
+      <div class="flex items-start gap-3 mb-5 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+        <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 font-bold text-sm">!</div>
+        <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <strong class="text-slate-900">تنبيه مهم:</strong>
+          لديك <strong>محاولة توليد واحدة فقط</strong> مرتبطة برقم الكارنيه (10 أرقام بالضبط). بعد الضغط سيُحفظ ملخصك بصيغته الفريدة ولن يمكن استبداله أو إعادة توليده. احرص أيضاً على مراجعته وإضافة ملاحظتك الشخصية في الخانة المخصصة قبل التسليم.
+        </div>
+      </div>
+
+      <form id="summaryForm" class="space-y-4" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="studentName" class="block text-sm font-bold text-slate-700 mb-1.5">الاسم الرباعي</label>
+            <input
+              id="studentName"
+              type="text"
+              placeholder="مثال: أحمد محمد علي حسن"
+              required
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent"
+            />
+            <p class="text-[11px] text-slate-500 mt-1">يجب كتابة 4 أسماء على الأقل.</p>
+          </div>
+          <div>
+            <label for="studentId" class="block text-sm font-bold text-slate-700 mb-1.5">رقم الكارنيه (10 أرقام)</label>
+            <input
+              id="studentId"
+              type="text"
+              inputmode="numeric"
+              maxlength="10"
+              minlength="10"
+              pattern="\d{10}"
+              placeholder="مثال: 2023012345"
+              required
+              dir="ltr"
+              class="w-full text-right rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent"
+            />
+            <p id="idCounter" class="text-[11px] text-slate-500 mt-1">0 / 10 أرقام</p>
+          </div>
+        </div>
+
+        <div id="formError" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5"></div>
+
+        <button
+          id="generateBtn"
+          type="submit"
+          class="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#0f2942] hover:bg-[#1a4168] disabled:bg-slate-400 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-xl transition shadow-sm"
+        >
+          <span id="btnSpinner" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+          <span id="btnText">ولّد ملخصي الآن (مرة واحدة فقط)</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Status Strip -->
+    <section id="statsStrip" class="grid grid-cols-1 sm:grid-cols-2 gap-3 no-print">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-slate-500 font-semibold">الفصول المغطاة</p>
+          <p class="text-lg font-extrabold text-slate-900">الفصل 1 ← 5</p>
+        </div>
+        <span class="text-xs font-bold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg">من الكتاب فقط</span>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-slate-500 font-semibold">نظام القفل</p>
+          <p id="lockStatusText" class="text-lg font-extrabold text-emerald-700">متاح للمحاولة</p>
+        </div>
+        <span id="lockBadge" class="text-xs font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg">مرة واحدة</span>
+      </div>
+    </section>
+
+    <!-- Output Card -->
+    <section id="resultSection" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 print-card space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-xl font-extrabold text-[#0f2942]">ملخص الفصول (1 إلى 5)</h2>
+            <span id="summaryCodeBadge" dir="ltr" class="text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-0.5 rounded-full"></span>
+            <span id="lockedTag" class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">تم القفل نهائياً</span>
+          </div>
+          <p id="resultMeta" class="text-xs text-slate-500 mt-1.5"></p>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button id="copyBtn" type="button" class="text-xs sm:text-sm font-bold bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-lg transition">
+            نسخ الملخص
+          </button>
+          <button id="printBtn" type="button" class="text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2 rounded-lg transition">
+            طباعة / PDF
+          </button>
+        </div>
+      </div>
+
+      <div id="alreadyBanner" class="hidden no-print bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm rounded-xl px-4 py-2.5">
+        تم استرجاع ملخصك المحفوظ مسبقاً لرقم الكارنيه هذا. لا يمكن توليد نسخة ثانية لنفس الرقم.
+      </div>
+
+      <!-- Summary Body -->
+      <article id="summaryBody" class="summary-content"></article>
+
+      <!-- Student Personal Reflection Box -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 no-print">
+        <label for="personalNote" class="block text-sm font-bold text-slate-800 mb-1">
+          أضف لمستك الخاصة (موصى به قبل النسخ أو الطباعة)
+        </label>
+        <p class="text-xs text-slate-500 mb-2">
+          اكتب جملتين أو ثلاثة بأسلوبك عن أكثر فصل أو فكرة استفدت منها ليكون الملخص معبراً عن تفكيرك الشخصي أمام الدكتور.
+        </p>
+        <textarea
+          id="personalNote"
+          rows="3"
+          placeholder="مثال: أكثر ما شد انتباهي هو الفرق بين OLTP وOLAP وكيف يساعد مستودع البيانات في تجنب القرارات المبنية على التخمين..."
+          class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent bg-white"
+        ></textarea>
+      </div>
+
+      <div id="personalNotePrint" class="hidden border-t border-slate-200 pt-3">
+        <h3 class="text-sm font-bold text-[#0f2942] mb-1">رؤية الطالب الشخصية:</h3>
+        <p id="personalNotePrintText" class="text-sm text-slate-700 leading-relaxed"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-5 px-4 no-print">
+    مبني على المرجع المقرر: «تحليلات الأعمال والتنقيب في البيانات» — د. عاصم خلف (الفصول 1 إلى 5)
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "ba_summary_portal_live_v2";
+    let currentRecord = null;
+
+    const form = document.getElementById("summaryForm");
+    const studentNameInput = document.getElementById("studentName");
+    const studentIdInput = document.getElementById("studentId");
+    const idCounter = document.getElementById("idCounter");
+    const generateBtn = document.getElementById("generateBtn");
+    const btnText = document.getElementById("btnText");
+    const btnSpinner = document.getElementById("btnSpinner");
+    const formError = document.getElementById("formError");
+    const resultSection = document.getElementById("resultSection");
+    const summaryBody = document.getElementById("summaryBody");
+    const summaryCodeBadge = document.getElementById("summaryCodeBadge");
+    const resultMeta = document.getElementById("resultMeta");
+    const alreadyBanner = document.getElementById("alreadyBanner");
+    const lockStatusText = document.getElementById("lockStatusText");
+    const lockBadge = document.getElementById("lockBadge");
+    const copyBtn = document.getElementById("copyBtn");
+    const printBtn = document.getElementById("printBtn");
+    const personalNote = document.getElementById("personalNote");
+    const personalNotePrint = document.getElementById("personalNotePrint");
+    const personalNotePrintText = document.getElementById("personalNotePrintText");
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMsg");
+      toastMsg.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2800);
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function isValidQuadName(name) {
+      const parts = String(name || "")
+        .trim()
+        .split(/\s+/)
+        .filter((p) => p.length >= 2);
+      return parts.length >= 4;
+    }
+
+    // Enforce digits only and max 10 characters live while typing
+    studentIdInput.addEventListener("input", () => {
+      const cleaned = studentIdInput.value.replace(/\D/g, "").slice(0, 10);
+      if (studentIdInput.value !== cleaned) {
+        studentIdInput.value = cleaned;
+      }
+      idCounter.textContent = `${cleaned.length} / 10 أرقام`;
+      if (cleaned.length === 10) {
+        idCounter.className = "text-[11px] text-emerald-700 font-bold mt-1";
+      } else {
+        idCounter.className = "text-[11px] text-slate-500 mt-1";
+      }
+    });
+
+    function renderFormattedSummary(raw) {
+      const lines = String(raw || "").split(/\r?\n/);
+      let html = "";
+      let inList = false;
+
+      const closeList = () => {
+        if (inList) {
+          html += "</ul>";
+          inList = false;
+        }
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          closeList();
+          continue;
+        }
+        if (line.startsWith("### ") || line.startsWith("## ")) {
+          closeList();
+          html += `<h3>${escapeHtml(line.replace(/^#+\s*/, ""))}</h3>`;
+        } else if (line.startsWith("الفكرة التي علقت في ذهني")) {
+          closeList();
+          html += `<div class="thought-line">${escapeHtml(line)}</div>`;
+        } else if (line.startsWith("- ") || line.startsWith("* ")) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${escapeHtml(line.slice(2))}</li>`;
+        } else {
+          closeList();
+          html += `<p>${escapeHtml(line)}</p>`;
+        }
+      }
+      closeList();
+      return html;
+    }
+
+    function lockUI(record, alreadyGenerated) {
+      currentRecord = record;
+      summaryCodeBadge.textContent = record.summaryCode || "BA-LOCKED";
+      const dateStr = record.createdAt
+        ? new Date(record.createdAt).toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" })
+        : "";
+      resultMeta.textContent = `الطالب: ${record.studentName} | رقم الكارنيه: ${record.studentId}${dateStr ? " | التاريخ: " + dateStr : ""}`;
+      summaryBody.innerHTML = renderFormattedSummary(record.summary);
+
+      resultSection.classList.remove("hidden");
+      alreadyBanner.classList.toggle("hidden", !alreadyGenerated);
+
+      studentNameInput.disabled = true;
+      studentIdInput.disabled = true;
+      generateBtn.disabled = true;
+      btnText.textContent = "تم التوليد والقفل نهائياً";
+      lockStatusText.textContent = "مقفل (تم الاستخدام)";
+      lockStatusText.className = "text-lg font-extrabold text-amber-700";
+      lockBadge.textContent = "محفوظ";
+      lockBadge.className = "text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg";
+    }
+
+    function setLoading(loading) {
+      generateBtn.disabled = loading;
+      btnSpinner.classList.toggle("hidden", !loading);
+      btnText.textContent = loading ? "جارٍ تجهيز ملخصك الفريد..." : "ولّد ملخصي الآن (مرة واحدة فقط)";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formError.classList.add("hidden");
+
+      const studentName = studentNameInput.value.trim().replace(/\s+/g, " ");
+      const studentId = studentIdInput.value.replace(/\D/g, "");
+
+      if (!isValidQuadName(studentName)) {
+        formError.textContent = "يرجى كتابة الاسم الرباعي كاملاً (4 أسماء على الأقل، مثال: أحمد محمد علي حسن).";
+        formError.classList.remove("hidden");
+        studentNameInput.focus();
+        return;
+      }
+
+      if (!/^\d{10}$/.test(studentId)) {
+        formError.textContent = "رقم الكارنيه يجب أن يتكون من 10 أرقام بالضبط (لا يقل ولا يزيد عن 10).";
+        formError.classList.remove("hidden");
+        studentIdInput.focus();
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const resp = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ studentId, studentName })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          throw new Error(data?.error || `تعذر الاتصال بدالة السيرفر (رمز الحالة: ${resp.status}). تأكد من رفع المجلد كاملاً على Vercel.`);
+        }
+        if (!data?.record?.summary) {
+          throw new Error("لم يتم استلام الملخص بشكل صحيح من السيرفر.");
+        }
+        safeSetStorage(STORAGE_KEY, JSON.stringify(data.record));
+        lockUI(data.record, Boolean(data.alreadyGenerated));
+        showToast(data.alreadyGenerated ? "تم استرجاع ملخصك المحفوظ مسبقاً." : "تم توليد ملخصك وحفظه بنجاح.");
+      } catch (err) {
+        formError.textContent = err.message || "تعذر الاتصال بالسيرفر حالياً. تأكد من رفع مجلد المشروع كاملاً على Vercel.";
+        formError.classList.remove("hidden");
+        setLoading(false);
+      } finally {
+        btnSpinner.classList.add("hidden");
+      }
+    });
+
+    personalNote.addEventListener("input", () => {
+      const val = personalNote.value.trim();
+      personalNotePrintText.textContent = val;
+      personalNotePrint.classList.toggle("hidden", !val);
+    });
+
+    copyBtn.addEventListener("click", () => {
+      if (!currentRecord) return;
+      const note = personalNote.value.trim();
+      const fullText = [
+        `ملخص تحليلات الأعمال والتنقيب في البيانات (الفصول 1 إلى 5)`,
+        `الطالب: ${currentRecord.studentName} | رقم الكارنيه: ${currentRecord.studentId} | الكود: ${currentRecord.summaryCode}`,
+        "",
+        currentRecord.summary,
+        note ? `\nرؤية الطالب الشخصية:\n${note}` : ""
+      ].join("\n");
+
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = fullText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("تم نسخ الملخص بالكامل!");
+        } catch (e) {
+          showToast("تعذر النسخ التلقائي، يمكنك التحديد والنسخ يدوياً.");
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).then(() => {
+          showToast("تم نسخ الملخص بالكامل!");
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
+
+    printBtn.addEventListener("click", () => {
+      if (!currentRecord) return;
+      window.print();
+    });
+
+    (function init() {
+      const lastRaw = safeGetStorage(STORAGE_KEY);
+      if (lastRaw) {
+        try {
+          const rec = JSON.parse(lastRaw);
+          if (rec && rec.summary && /^\d{10}$/.test(String(rec.studentId || ""))) {
+            studentNameInput.value = rec.studentName || "";
+            studentIdInput.value = rec.studentId || "";
+            idCounter.textContent = "10 / 10 أرقام";
+            idCounter.className = "text-[11px] text-emerald-700 font-bold mt-1";
+            lockUI(rec, true);
+          }
+        } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

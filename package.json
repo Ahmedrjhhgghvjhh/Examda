@@ -1,0 +1,6 @@
+{
+  "name": "ba-summary-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Business Analytics 5-Chapter Summary Portal with Firebase RTDB & Gemini API rotation"
+}

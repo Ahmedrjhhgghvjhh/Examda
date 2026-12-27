@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "summaries": {
+      ".read": false,
+      ".write": false,
+      "$studentId": {
+        ".read": true,
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['studentId', 'summary', 'summaryCode', 'createdAt']) && newData.child('studentId').val() === $studentId"
+      }
+    }
+  }
+}
